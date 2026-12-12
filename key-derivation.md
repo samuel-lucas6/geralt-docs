@@ -19,6 +19,10 @@ BLAKE2b is **NOT** suitable for deriving keys from passwords. Use [Argon2id](pas
 256-bit keys are recommended. Larger keys are unnecessary unless splitting the output in two (e.g., keys for different directions) or doing a symmetric ratchet (the state size should be [double](https://eprint.iacr.org/2024/220) the security level).
 {% endhint %}
 
+{% hint style="success" %}
+BLAKE2b is [post-quantum secure](https://words.filippo.io/128-bits/), even with a 128-bit key. However, please read the other notes on this page.
+{% endhint %}
+
 ## Usage
 
 ### DeriveKey
