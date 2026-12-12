@@ -4,12 +4,12 @@
 
 It is generally difficult to share a symmetric key with another party because it needs to remain secret. Fortunately, a sender and recipient can exchange public keys, which do not need to be secret.
 
-Both parties can then compute the same shared secret using their private key and the other party's public key. This shared secret can be turned into a symmetric key (e.g., for [encryption](authenticated-encryption/xchacha20-poly1305.md)).
+Both parties can then compute the same shared secret using their private key and the other party's public key. This shared secret can be turned into a symmetric key (e.g., for [encryption](../authenticated-encryption/xchacha20-poly1305.md)).
 
 {% hint style="success" %}
 For [post-quantum security](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Brochure/quantum-safe-cryptography.html?nn=433196), a pre-shared key can also be shared between the two parties via a **secure** (e.g., **encrypted**) channel.
 
-Alternatively, a post-quantum or hybrid KEM can be used, like [X-Wing](key-encapsulation-mechanisms/x-wing.md). However, the KEM interface means such algorithms cannot be used in all scenarios (e.g., [non-interactive](key-exchange.md#non-interactive-patterns) key exchanges).
+Alternatively, a post-quantum or hybrid KEM can be used, like [X-Wing](../post-quantum-cryptography/key-encapsulation-mechanisms/x-wing.md). However, the KEM interface means such algorithms cannot be used in all scenarios (e.g., [non-interactive](key-exchange.md#non-interactive-patterns) key exchanges).
 {% endhint %}
 
 {% hint style="danger" %}
@@ -46,7 +46,7 @@ Unable to generate key pair.
 
 ### GenerateKeyPair
 
-Fills a span with a private key generated using a [random](random-data.md#fill) seed and another span with the associated public key.
+Fills a span with a private key generated using a [random](../random-data.md#fill) seed and another span with the associated public key.
 
 ```csharp
 X25519.GenerateKeyPair(Span<byte> publicKey, Span<byte> privateKey, ReadOnlySpan<byte> seed)
@@ -172,7 +172,7 @@ X25519.ComputeSharedSecret(Span<byte> sharedSecret, ReadOnlySpan<byte> senderPri
 1. The number of possible keys is limited to the group size (\~2^252), which is smaller than the key space.
 2. Many (public key, private key) pairs produce the same shared secret. This can lead to [vulnerabilities](https://datatracker.ietf.org/doc/html/rfc7748#section-7).
 
-Therefore, it is important to pass the shared secret [concatenated](advanced/concat.md) with the sender's public key and recipient's public key through a [KDF](key-derivation.md). This is what `DeriveSenderSharedKey()` and `DeriveRecipientSharedKey()` do for you.
+Therefore, it is important to pass the shared secret [concatenated](../advanced/concat.md) with the sender's public key and recipient's public key through a [KDF](../key-derivation.md). This is what `DeriveSenderSharedKey()` and `DeriveRecipientSharedKey()` do for you.
 {% endhint %}
 
 #### Exceptions
@@ -218,7 +218,7 @@ You generally want to use key exchange [patterns](https://noiseprotocol.org/nois
 {% endhint %}
 
 {% hint style="warning" %}
-You should [derive](key-derivation.md) different keys for each direction (sending/receiving) if using a [counter](constant-time.md#increment) nonce for [encryption](authenticated-encryption/chacha20-poly1305.md) so you do not have to wait for an acknowledgment after every message. This can be done by deriving 512 bits of output keying material and using the first 256 bits for the sender and the latter 256 bits for the recipient.
+You should [derive](../key-derivation.md) different keys for each direction (sending/receiving) if using a [counter](../constant-time.md#increment) nonce for [encryption](../authenticated-encryption/chacha20-poly1305.md) so you do not have to wait for an acknowledgment after every message. This can be done by deriving 512 bits of output keying material and using the first 256 bits for the sender and the latter 256 bits for the recipient.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -226,7 +226,7 @@ X25519 public keys are distinguishable from random. This makes it very difficult
 {% endhint %}
 
 {% hint style="danger" %}
-Do **NOT** use the same seed for [X25519](key-exchange.md#generatekeypair-1) and [Ed25519](digital-signatures.md#generatekeypair-1) key generation. Instead, read the [Ed25519 to X25519](advanced/ed25519-to-x25519.md) page.
+Do **NOT** use the same seed for [X25519](key-exchange.md#generatekeypair-1) and [Ed25519](digital-signatures.md#generatekeypair-1) key generation. Instead, read the [Ed25519 to X25519](../advanced/ed25519-to-x25519.md) page.
 {% endhint %}
 
 ### Non-Interactive Patterns

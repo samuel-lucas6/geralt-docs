@@ -4,7 +4,7 @@
 
 When communicating with another party, you often need a way to establish a shared secret (symmetric) key without having an existing secure channel. An algorithm that allows this over a public (insecure) channel is called a key-establishment scheme.
 
-Key encapsulation mechanisms (KEMs) are one type of key-establishment scheme, and they're the interface of choice for **post-quantum algorithms**, which protect against cryptographically relevant quantum computers (CRQCs). Even without a CRQC today, an adversary can capture encrypted data that relies on [traditional key-establishment algorithms](../key-exchange.md) ready for decryption when such a CRQC becomes available (a [store now, decrypt later attack](https://en.wikipedia.org/wiki/Harvest_now%2C_decrypt_later)).
+Key encapsulation mechanisms (KEMs) are one type of key-establishment scheme, and they're the interface of choice for **post-quantum algorithms**, which protect against cryptographically relevant quantum computers (CRQCs). Even without a CRQC today, an adversary can capture encrypted data that relies on [traditional key-establishment algorithms](../../classical-cryptography/key-exchange.md) ready for decryption when such a CRQC becomes available (a [store now, decrypt later attack](https://en.wikipedia.org/wiki/Harvest_now%2C_decrypt_later)).
 
 Unlike a traditional key exchange, the sender's key pair isn't involved, a ciphertext needs to be sent to the recipient, and the shared secret is uniformly random. From the sending side, the algorithm is randomised rather than deterministic (the sender doesn't choose the shared secret).
 
@@ -52,7 +52,7 @@ Error generating key pair.
 
 ### GenerateKeyPair
 
-Fills a span with a private key generated using a [random](../random-data.md#fill) seed and another span with the associated public key.
+Fills a span with a private key generated using a [random](../../random-data.md#fill) seed and another span with the associated public key.
 
 ```csharp
 MLKEM768.GenerateKeyPair(Span<byte> publicKey, Span<byte> privateKey, ReadOnlySpan<byte> seed);
@@ -143,9 +143,9 @@ public const int CiphertextSize = 1088;
 ## Notes
 
 {% hint style="danger" %}
-A KEM does **NOT** provide authentication of either party. It's important to verify that any public keys and ciphertexts came from who you expect, which is typically done via [digital signatures](../digital-signatures.md). For example, a [certificate](https://csrc.nist.gov/pubs/sp/800/227/final) ties the identity of the key pair owner to the static public key and proves that they possess the corresponding private key (via certificate authority checks).
+A KEM does **NOT** provide authentication of either party. It's important to verify that any public keys and ciphertexts came from who you expect, which is typically done via [digital signatures](../../classical-cryptography/digital-signatures.md). For example, a [certificate](https://csrc.nist.gov/pubs/sp/800/227/final) ties the identity of the key pair owner to the static public key and proves that they possess the corresponding private key (via certificate authority checks).
 
-[Key confirmation](https://csrc.nist.gov/pubs/sp/800/227/final) can also be used for proof of possession of the private key corresponding to the public key, which works with static and ephemeral key pairs. Successful use of the shared secret when decrypting an [AEAD](../authenticated-encryption/) ciphertext is one form. Another is having one or both parties exchange and verify [MAC](../message-authentication.md) tags over data involved in the key establishment, which is more complicated.
+[Key confirmation](https://csrc.nist.gov/pubs/sp/800/227/final) can also be used for proof of possession of the private key corresponding to the public key, which works with static and ephemeral key pairs. Successful use of the shared secret when decrypting an [AEAD](../../authenticated-encryption/) ciphertext is one form. Another is having one or both parties exchange and verify [MAC](../../message-authentication.md) tags over data involved in the key establishment, which is more complicated.
 {% endhint %}
 
 {% hint style="danger" %}
@@ -167,12 +167,12 @@ ML-KEM public keys and ciphertexts are [distinguishable from random](https://dat
 {% endhint %}
 
 {% hint style="warning" %}
-A collision-resistant [KDF](../key-derivation.md) should be used to derive keys from shared secrets. There are two main approaches here:
+A collision-resistant [KDF](../../key-derivation.md) should be used to derive keys from shared secrets. There are two main approaches here:
 
 1. For each KEM trip of communication, you can use the shared secret as the KDF key and the public key, ciphertext, and domain separation concatenated together as the message. Each derived key can then be concatenated together and fed to a KDF again to combine the keys and produce usable key material.
 2. For all KEM trips of communication, you can concatenate the shared secrets for use as the KDF key and concatenate all public keys, ciphertexts, and some domain separation for the message.
 
-There are multiple KDF designs, so the above may need to be adjusted. For example, [hashing](../hashing.md) (with a modern hash function) shared secrets concatenated together to derive a KDF key. Alternatively, using an [empty KDF key](https://eprint.iacr.org/2023/861) or [modern hash function](https://crypto.stackexchange.com/a/68047) and feeding everything in as the message (shared secrets first).
+There are multiple KDF designs, so the above may need to be adjusted. For example, [hashing](../../hashing.md) (with a modern hash function) shared secrets concatenated together to derive a KDF key. Alternatively, using an [empty KDF key](https://eprint.iacr.org/2023/861) or [modern hash function](https://crypto.stackexchange.com/a/68047) and feeding everything in as the message (shared secrets first).
 {% endhint %}
 
 {% hint style="success" %}
@@ -188,7 +188,7 @@ However, practically speaking, this will [never happen](https://datatracker.ietf
 {% hint style="success" %}
 If an attacker substitutes a public key or modifies/replaces a ciphertext, the derived shared secret will be different between the two parties, which will cause an error in any properly designed protocol.
 
-However, if an attacker can substitute the stored copy of the public key used for encapsulation (by the sender) and decapsulation (by the recipient), they can introduce a malicious public key. This isn't possible if the private key is stored securely and protected against modification (e.g., encrypted with an [AEAD scheme](../authenticated-encryption/)).
+However, if an attacker can substitute the stored copy of the public key used for encapsulation (by the sender) and decapsulation (by the recipient), they can introduce a malicious public key. This isn't possible if the private key is stored securely and protected against modification (e.g., encrypted with an [AEAD scheme](../../authenticated-encryption/)).
 {% endhint %}
 
 {% hint style="info" %}

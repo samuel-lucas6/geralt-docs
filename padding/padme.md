@@ -61,7 +61,7 @@ public const ulong MaxUnpaddedSize = 18302628885633695744;
 ## Notes
 
 {% hint style="warning" %}
-It is very difficult to hide that cryptography is being used. For example, even if padding is done appropriately and there are no readable headers, [X25519](../key-exchange.md) public keys are [distinguishable from random](https://elligator.org/). The same is true for post-quantum KEMs like [ML-KEM](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-kemeleon).
+It is very difficult to hide that cryptography is being used. For example, even if padding is done appropriately and there are no readable headers, [X25519](../classical-cryptography/key-exchange.md) public keys are [distinguishable from random](https://elligator.org/). The same is true for post-quantum KEMs like [ML-KEM](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-kemeleon).
 
 Additionally, metadata around how encrypted data is stored or transmitted can leak information. For instance, file names, directory structures, file timestamps, another protocol using readable headers, etc.
 {% endhint %}

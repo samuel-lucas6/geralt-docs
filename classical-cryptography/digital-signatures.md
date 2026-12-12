@@ -40,7 +40,7 @@ Unable to generate key pair.
 
 ### GenerateKeyPair
 
-Fills a span with a private key generated using a [random](random-data.md#fill) seed and another span with the associated public key.
+Fills a span with a private key generated using a [random](../random-data.md#fill) seed and another span with the associated public key.
 
 ```csharp
 Ed25519.GenerateKeyPair(Span<byte> publicKey, Span<byte> privateKey, ReadOnlySpan<byte> seed)
@@ -227,7 +227,7 @@ public const int SeedSize = 32;
 ## Notes
 
 {% hint style="info" %}
-If you want to use [BLAKE2b](hashing.md#incrementalblake2b) for prehashing instead of Ed25519ph, which uses SHA-512 internally, you can hash a domain separation constant (e.g., the protocol name) concatenated with the message and sign the 512-bit hash.
+If you want to use [BLAKE2b](../hashing.md#incrementalblake2b) for prehashing instead of Ed25519ph, which uses SHA-512 internally, you can hash a domain separation constant (e.g., the protocol name) concatenated with the message and sign the 512-bit hash.
 {% endhint %}
 
 {% hint style="danger" %}

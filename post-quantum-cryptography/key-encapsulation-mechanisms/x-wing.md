@@ -4,7 +4,7 @@
 
 When communicating with another party, you often need a way to establish a shared secret (symmetric) key without having an existing secure channel. An algorithm that allows this over a public (insecure) channel is called a key-establishment scheme.
 
-Key encapsulation mechanisms (KEMs) are one type of key-establishment scheme, and they're the design of choice for **post-quantum algorithms**. Unlike a [traditional key exchange](../key-exchange.md), the sender's key pair isn't involved, a ciphertext needs to be sent to the recipient, and the shared secret is uniformly random. From the sending side, the algorithm is randomised rather than deterministic.
+Key encapsulation mechanisms (KEMs) are one type of key-establishment scheme, and they're the design of choice for **post-quantum algorithms**. Unlike a [traditional key exchange](../../classical-cryptography/key-exchange.md), the sender's key pair isn't involved, a ciphertext needs to be sent to the recipient, and the shared secret is uniformly random. From the sending side, the algorithm is randomised rather than deterministic.
 
 Here is how it works when doing one trip of communication:
 
@@ -44,7 +44,7 @@ Error generating key pair.
 
 ### GenerateKeyPair
 
-Fills a span with a private key generated using a [random](../random-data.md#fill) seed and another span with the associated public key.
+Fills a span with a private key generated using a [random](../../random-data.md#fill) seed and another span with the associated public key.
 
 ```csharp
 XWing.GenerateKeyPair(Span<byte> publicKey, Span<byte> privateKey, ReadOnlySpan<byte> seed);

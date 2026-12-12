@@ -2,7 +2,7 @@
 
 ## Purpose
 
-It can be useful to convert bytes to strings. For example, to represent [hashes](hashing.md) or to create shareable [X25519](key-exchange.md) and [Ed25519](digital-signatures.md) public keys. Hex and Base64 encoding can be used to do this.
+It can be useful to convert bytes to strings. For example, to represent [hashes](hashing.md) or to create shareable [X25519](classical-cryptography/key-exchange.md) and [Ed25519](classical-cryptography/digital-signatures.md) public keys. Hex and Base64 encoding can be used to do this.
 
 ## Usage
 
