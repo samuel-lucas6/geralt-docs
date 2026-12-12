@@ -16,6 +16,12 @@ Here is how it works when doing one trip of communication (real protocols often 
 
 [ML-KEM-768](https://csrc.nist.gov/pubs/fips/203/final) is the middle (192-bit) security strength variant of ML-KEM, which is one of the algorithms standardised by [NIST](https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization/selected-algorithms) as part of the Post-Quantum Cryptography (PQC) Standardization (competition) process. This variant provides protection against cryptanalysis advancements compared to ML-KEM-512 whilst being [lighter](https://pqshield.github.io/nist-sigs-zoo/kems/?s=ML-KEM) (smaller parameters/marginally faster) than ML-KEM-1024. All variants are [faster](https://pqshield.github.io/nist-sigs-zoo/kems/?s=ML-KEM%2CECDH) than traditional key exchange algorithms (e.g., X25519) but have larger parameters.
 
+{% hint style="warning" %}
+On the 16th of November 2026, Anthropic shared [a collection of mathematical results about lattice cryptography](https://github.com/anthropics/formal-math/tree/main/lattices) with specific cryptographers. This is relevant to ML-KEM/X-Wing. However, this new attack is [not practical](https://cirg.org/statements/1/).
+
+With that said, there is a question of whether this attack can be improved in the future. The Cryptography Incident Review Group (CIRG) also recommends choosing the highest security level your application can support, which is likely ML-KEM-1024 in most cases (not available in libsodium). But there is not much concern at the time of writing.
+{% endhint %}
+
 {% hint style="danger" %}
 Private keys **MUST** **NOT** be shared. They **MUST** remain secret and be protected from modification.
 {% endhint %}
