@@ -12,6 +12,10 @@ The optional associated data is useful for authenticating file headers, version 
 For file encryption, optimal chunk sizes include 16 KiB, 32 KiB, and 64 KiB. Pick one and use it for everything but the last chunk, which will likely be smaller.
 {% endhint %}
 
+{% hint style="success" %}
+XChaCha20-Poly1305 is [post-quantum secure](https://words.filippo.io/128-bits/).
+{% endhint %}
+
 ## Usage
 
 ### IncrementalXChaCha20Poly1305
