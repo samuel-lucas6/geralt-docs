@@ -16,6 +16,10 @@ Use [XChaCha20-Poly1305](xchacha20-poly1305.md) if you want random nonces with t
 For encryption, the nonce **MUST NOT** be repeated or reused with the same key. You **MUST** [increment](../constant-time.md#increment) the nonce for each plaintext message encrypted using the same key.
 {% endhint %}
 
+{% hint style="success" %}
+ChaCha20-Poly1305 is [post-quantum secure](https://words.filippo.io/128-bits/).
+{% endhint %}
+
 ## Usage
 
 ### Encrypt
