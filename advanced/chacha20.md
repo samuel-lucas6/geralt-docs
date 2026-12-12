@@ -14,6 +14,10 @@ You probably want [ChaCha20-Poly1305](../authenticated-encryption/chacha20-poly1
 The nonce **MUST NOT** be repeated or reused with the same key. You **MUST** [increment](../constant-time.md#increment) the nonce for each plaintext message encrypted using the same key.
 {% endhint %}
 
+{% hint style="success" %}
+ChaCha20 is [post-quantum secure](https://words.filippo.io/128-bits/).
+{% endhint %}
+
 ## Usage
 
 ### Fill
