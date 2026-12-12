@@ -14,16 +14,16 @@ Here is how it works when doing one trip of communication:
 
 [X-Wing](https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem) is designed to be the sensible, interoperable **hybrid (post-quantum + traditional security) KEM** for most applications. There are no variants, and it provides a 128-bit security level. The design includes optimisations, combines popular algorithms, and hedges against cryptanalysis advancements.
 
-{% hint style="danger" %}
-Private keys **MUST** **NOT** be shared. They **MUST** remain secret.
-{% endhint %}
-
 {% hint style="warning" %}
 On the 16th of November 2026, Anthropic shared [a collection of mathematical results about lattice cryptography](https://github.com/anthropics/formal-math/tree/main/lattices) with specific cryptographers. This is relevant to ML-KEM (used by X-Wing). However, this new attack is [not practical](https://cirg.org/statements/1/).
 
 With that said, there is a question of whether this attack can be improved in the future. But there is not much concern at the time of writing.
 
 On the other hand, an [NSA advisory](https://words.filippo.io/nsa-advisory/) and [statements from AI labs](https://www.anthropic.com/news/joint-statement-cryptography) imply that 256-bit elliptic curve cryptography is likely [weak/broken](https://securitycryptographywhatever.com/2026/12/08/feynman-method-for-cryptographic-attacks/). This affects the X25519 aspect of X-Wing and suggests that a new version should be created with [X448](https://www.rfc-editor.org/rfc/rfc7748.html).
+{% endhint %}
+
+{% hint style="danger" %}
+Private keys **MUST** **NOT** be shared. They **MUST** remain secret.
 {% endhint %}
 
 ## Usage
