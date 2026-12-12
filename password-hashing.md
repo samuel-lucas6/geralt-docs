@@ -26,6 +26,10 @@ The same Unicode character can sometimes get encoded in multiple different ways 
 However, note that 2 does not actually fix this problem. There are still [rare cases](https://1passwordstatic.com/files/security/1password-white-paper.pdf) where Unicode characters can be problematic. Normalization also requires having a string copy of the password in memory, which is bad for secure erasure.
 {% endhint %}
 
+{% hint style="success" %}
+Argon2id is [post-quantum secure](https://words.filippo.io/128-bits/).
+{% endhint %}
+
 ## Usage
 
 ### DeriveKey
