@@ -18,6 +18,10 @@ BLAKE2b is **NOT** suitable for hashing passwords. Use [Argon2id](password-hashi
 A hash size of at least 256 bits is **strongly recommended** to obtain collision resistance.
 {% endhint %}
 
+{% hint style="success" %}
+BLAKE2b is [post-quantum secure](https://words.filippo.io/128-bits/).
+{% endhint %}
+
 ## Usage
 
 ### ComputeHash
