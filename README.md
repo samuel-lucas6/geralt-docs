@@ -62,7 +62,7 @@ Finally, please see the [SECURITY.md](https://github.com/samuel-lucas6/Geralt/bl
 * Minimal parameters: no key parameter for an unkeyed hash.
 * Consistent parameter ordering: buffers come first.
 * Public constants: easy to create buffers.
-* One algorithm for each task: (X)ChaCha20-Poly1305, BLAKE2b, Argon2id, X25519, and Ed25519.
+* One or two families of algorithms for each task: to provide good options for users. However, this is complicated by post-quantum cryptography, which requires more [cryptographic agility](https://datatracker.ietf.org/doc/html/rfc9958#section-15.2) and forces the use of certain algorithms under the hood (e.g., SHA-3/SHAKE).
 * Some low-level functions: useful for [custom](https://github.com/jedisct1/libsodium-xchacha20-siv) [constructions](https://github.com/jedisct1/spake2-ee).
 * Internal secure zeroing: avoids leaving sensitive data in temporary buffers.
 
@@ -71,7 +71,7 @@ Finally, please see the [SECURITY.md](https://github.com/samuel-lucas6/Geralt/bl
 * Full misuse resistance (e.g., no nonces or optional nonces). This can limit the user, doesn't work well with spans, and overcomplicates code.
 * Solving the key reuse problem (e.g., a [mandatory context](https://youtu.be/1NVgRPb0tHU) for everything or [wrappers](https://nsec.rocks/docs/api/nsec.cryptography.key) instead of raw bytes). I'm [not](https://github.com/ektrah/nsec/issues/31) convinced either tactic works, and it again adds complexity.
 * Old [NaCl](https://nacl.cr.yp.to/) APIs, such as `crypto_box`. These [shouldn't](https://github.com/jedisct1/libsodium/issues/586) be used.
-* Other primitives unless they solve a problem. AES-GCM causes problems (e.g., it [requires](https://doc.libsodium.org/secret-key_cryptography/aead/aes-256-gcm#limitations) hardware support). [AEGIS](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-aegis-aead) solves problems (e.g., it's [key committing](https://eprint.iacr.org/2022/268) and supports random nonces whilst being [faster](https://eprint.iacr.org/2023/523)/[stronger](https://competitions.cr.yp.to/round3/aegisv11.pdf) than AES-GCM).
+* Other primitives unless they solve a problem. AES-GCM causes problems (e.g., it [requires](https://doc.libsodium.org/secret-key_cryptography/aead/aes-256-gcm#limitations) hardware support). [AEGIS](https://datatracker.ietf.org/doc/html/rfc10032) solves problems (e.g., it's [key committing](https://eprint.iacr.org/2022/268) and supports random nonces whilst being [faster](https://eprint.iacr.org/2023/523)/[stronger](https://competitions.cr.yp.to/round3/aegisv11.pdf) than AES-GCM). Post-quantum cryptography also solves [multiple](https://words.filippo.io/nsa-advisory/) [problems](https://datatracker.ietf.org/doc/html/rfc9958).
 * Experimental ideas/custom constructions (e.g., anything without an RFC or Internet-Draft), which can go in a [separate project](https://github.com/samuel-lucas6/Daence.NET).
 * Duplicate methods that return byte arrays.
 * Unnecessary 'convenience' functions, like `GenerateKey()` in almost every class.
