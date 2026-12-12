@@ -6,6 +6,10 @@ It is generally difficult to share a symmetric key with another party because it
 
 Both parties can then compute the same shared secret using their private key and the other party's public key. This shared secret can be turned into a symmetric key (e.g., for [encryption](../authenticated-encryption/xchacha20-poly1305.md)).
 
+{% hint style="danger" %}
+It is **NOT RECOMMENDED** to use X25519 in new protocols. An [NSA advisory](https://words.filippo.io/nsa-advisory/) and [statements from AI labs](https://www.anthropic.com/news/joint-statement-cryptography) imply that 256-bit elliptic curve cryptography is likely [weak/broken](https://securitycryptographywhatever.com/2026/12/08/feynman-method-for-cryptographic-attacks/). Instead, follow links below to use post-quantum cryptography.
+{% endhint %}
+
 {% hint style="success" %}
 For [post-quantum security](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Brochure/quantum-safe-cryptography.html?nn=433196), a pre-shared key can also be shared between the two parties via a **secure** (e.g., **encrypted**) channel.
 
