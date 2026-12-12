@@ -15,7 +15,11 @@ Random nonces can be used for up to 2^48 messages with the same key. If in doubt
 {% endhint %}
 
 {% hint style="success" %}
-Consider using [AEGIS-256](aegis-256.md) for a 256-bit security level, which provides [additional protection](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Brochure/quantum-safe-cryptography.html?nn=916626) against cryptographically relevant quantum computers. **However**, 128-bit security [should](https://crypto.stackexchange.com/questions/102671/is-aes-128-quantum-safe) be post-quantum secure, and AEGIS-128L is [faster](https://eprint.iacr.org/2023/523).
+Consider using [AEGIS-256](aegis-256.md) for a 256-bit security level, to help avoid [multi-target/user attacks](https://crypto.stackexchange.com/q/75880), and to get a larger nonce. However, AEGIS-128L is [faster](https://eprint.iacr.org/2023/523).
+{% endhint %}
+
+{% hint style="success" %}
+Despite the 128-bit key, AEGIS-128L is still [post-quantum secure](https://words.filippo.io/128-bits/). However, please read the other notes on this page.
 {% endhint %}
 
 ## Usage
