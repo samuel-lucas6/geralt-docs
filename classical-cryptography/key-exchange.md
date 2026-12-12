@@ -230,7 +230,7 @@ X25519 public keys are distinguishable from random. This makes it very difficult
 {% endhint %}
 
 {% hint style="danger" %}
-Do **NOT** use the same seed for [X25519](key-exchange.md#generatekeypair-1) and [Ed25519](digital-signatures.md#generatekeypair-1) key generation. Instead, read the [Ed25519 to X25519](../advanced/ed25519-to-x25519.md) page.
+Do **NOT** use the same seed for [X25519](key-exchange.md#generatekeypair-1) and [Ed25519](digital-signatures.md#generatekeypair-1) key generation. Instead, read the [Ed25519 to X25519](ed25519-to-x25519.md) page.
 {% endhint %}
 
 ### Non-Interactive Patterns

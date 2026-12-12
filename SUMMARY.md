@@ -22,6 +22,7 @@
 * [Classical cryptography](classical-cryptography/README.md)
   * [Key exchange](classical-cryptography/key-exchange.md)
   * [Digital signatures](classical-cryptography/digital-signatures.md)
+  * [Ed25519 to X25519](classical-cryptography/ed25519-to-x25519.md)
 * [Post-quantum cryptography](post-quantum-cryptography/README.md)
   * [Key encapsulation mechanisms](post-quantum-cryptography/key-encapsulation-mechanisms/README.md)
     * [X-Wing](post-quantum-cryptography/key-encapsulation-mechanisms/x-wing.md)
@@ -34,5 +35,4 @@
   * [HChaCha20](advanced/hchacha20.md)
   * [Keccak-f\[1600\]](advanced/keccak-f-1600.md)
   * [Poly1305](advanced/poly1305.md)
-  * [Ed25519 to X25519](advanced/ed25519-to-x25519.md)
 * [Getting libsodium to work on Windows](getting-libsodium-to-work-on-windows.md)
