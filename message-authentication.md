@@ -14,6 +14,10 @@ A tag size of at least 256 bits is **strongly recommended** to obtain [committin
 A 256-bit key is recommended regardless of the tag size. Larger keys are unnecessary.
 {% endhint %}
 
+{% hint style="success" %}
+BLAKE2b is [post-quantum secure](https://words.filippo.io/128-bits/), even with a 128-bit key. However, please read the other notes on this page.
+{% endhint %}
+
 ## Usage
 
 ### ComputeTag
