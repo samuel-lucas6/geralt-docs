@@ -10,6 +10,10 @@
 If you don't meet this criteria, please use .NET's [SHA-3](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.sha3_256)/[SHAKE](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.shake128) implementations or wait for [libsodium](https://libsodium.gitbook.io/doc/roadmap) to implement [KangarooTwelve](https://keccak.team/kangarootwelve.html) (KT128/KT256), which should be favoured over all other hash functions/XOFs at the time of writing.
 {% endhint %}
 
+{% hint style="success" %}
+Keccak-f\[1600] used properly and the derived functions discussed above are [post-quantum secure](https://words.filippo.io/128-bits/).
+{% endhint %}
+
 ## Usage
 
 ### IncrementalKeccakf1600
