@@ -7,6 +7,12 @@ A digital signature verifies the authenticity of a message and provides non-repu
 Signing is done using a private key. The associated public key can then be publicly shared to allow others to verify signatures.
 
 {% hint style="danger" %}
+It is **NOT RECOMMENDED** to use Ed25519 in new protocols. An [NSA advisory](https://words.filippo.io/nsa-advisory/) and [statements from AI labs](https://www.anthropic.com/news/joint-statement-cryptography) imply that 256-bit elliptic curve cryptography is likely [weak/broken](https://securitycryptographywhatever.com/2026/12/08/feynman-method-for-cryptographic-attacks/).
+
+A post-quantum digital signature scheme will be added to Geralt once libsodium supports it, which will likely be [SLH-DSA-SHA2-128s](https://github.com/jedisct1/libsodium/commit/49110d93e0389587dbd3ab9f4438cb9df316c268) (smallest public key/signature size but weakest security level and not using SHAKE).
+{% endhint %}
+
+{% hint style="danger" %}
 Private keys **MUST** **NOT** be shared. They **MUST** remain secret.
 {% endhint %}
 
