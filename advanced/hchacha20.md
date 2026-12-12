@@ -8,6 +8,10 @@
 You probably want [BLAKE2b](../key-derivation.md) instead because it is much more flexible. [Argon2id](../password-hashing.md) **MUST** be used for password-based key derivation.
 {% endhint %}
 
+{% hint style="success" %}
+HChaCha20 is [post-quantum secure](https://words.filippo.io/128-bits/).
+{% endhint %}
+
 ## Usage
 
 ### DeriveKey
