@@ -2,6 +2,27 @@
 
 This page is a backup and merged version of the [GitHub release notes](https://github.com/samuel-lucas6/Geralt/releases), which document all notable changes to this project. The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v4.5.1 - 2026-12-12
+
+#### Changed
+
+* Improved and updated the GitHub Actions workflow (.NET 11 testing, platform updates, and reduced duplication).
+* Updated the test packages.
+
+#### Security
+
+* Added `ECCSEC0001` and `ECCSEC0002` warnings for `X25519` and `Ed25519`/`IncrementalEd25519ph` respectively. Using these algorithms alone is **NOT RECOMMENDED** due to [potential cryptanalytic advances](https://words.filippo.io/nsa-advisory/) against 256-bit elliptic curves. Whether there's a practical attack against these algorithms is unknown to the public at the time of writing, but it's better to be [safe than sorry](https://00f.net/2026/12/04/minisign2/). Ideally, start migrating to a hybrid post-quantum KEM (e.g., [X-Wing](https://www.geralt.xyz/post-quantum-cryptography/key-encapsulation-mechanisms/x-wing) - in libsodium) and digital signature scheme (e.g., SLH-DSA - not in libsodium yet). If that's not possible/trivial (they're [not](https://pqshield.github.io/nist-sigs-zoo/) drop-in replacements after all), consider using [X448/Ed448](https://neilmadden.blog/2026/12/04/is-elliptic-curve-crypto-broken/) (not in libsodium) as a temporary stepping stone whilst you design a post-quantum secure protocol.
+
+{% hint style="warning" %}
+These warnings can break compilation if you use `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`. Read [this](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/errors-warnings#treatwarningsaserrors) documentation for a fix.
+{% endhint %}
+
+{% hint style="info" %}
+This is a patch release version because these warnings may be removed in the future once more information becomes available. **The algorithms are NOT being deprecated at this time**. This change is just for awareness since multiple reputable people have switched to post-quantum algorithms overnight in response to this news. However, a practical attack in this context would likely be limited to a nation state adversary based on the announcements.
+
+At the time of writing, libsodium doesn't offer a post-quantum signature scheme, but SLH-DSA is being [worked on](https://github.com/jedisct1/libsodium/commit/49110d93e0389587dbd3ab9f4438cb9df316c268). The .NET standard library [does offer](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsa) post-quantum signature schemes, but their cross-platform support is [terrible](https://learn.microsoft.com/en-us/dotnet/standard/security/cross-platform-cryptography#post-quantum-cryptography), so I would advise against using this. Something like [BouncyCastle](https://www.bouncycastle.org/documentation/documentation-c/#documentation) could be temporarily used until libsodium supports more post-quantum algorithms.
+{% endhint %}
+
 ## v4.5.0 - 2026-10-31
 
 #### Added
