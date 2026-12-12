@@ -18,6 +18,10 @@ Unlike with [ChaCha20-Poly1305](chacha20-poly1305.md), it is safe to [randomly g
 It is not necessary to use the full 256-bit nonce. For example, a 160- or 192-bit random nonce **MAY** be used, with zero padding up to 256 bits. However, a 256-bit nonce ensures there is no practical limit on the number of messages that can be encrypted using the same key.
 {% endhint %}
 
+{% hint style="success" %}
+AEGIS-256 is [post-quantum secure](https://words.filippo.io/128-bits/).
+{% endhint %}
+
 ## Usage
 
 ### Encrypt
