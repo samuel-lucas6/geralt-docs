@@ -16,6 +16,10 @@ For encryption, the nonce **MUST NOT** be repeated or reused with the same key. 
 Unlike with [ChaCha20-Poly1305](chacha20-poly1305.md), it is safe to [randomly generate](../random-data.md#fill) nonces with the same key. Nonces can be public and are typically manually prepended to the ciphertext.
 {% endhint %}
 
+{% hint style="success" %}
+XChaCha20-Poly1305 is [post-quantum secure](https://words.filippo.io/128-bits/).
+{% endhint %}
+
 ## Usage
 
 ### Encrypt
